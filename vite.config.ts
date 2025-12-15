@@ -3,6 +3,7 @@ import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig, type PluginOption } from "vite";
 import svg from "@poppanator/sveltekit-svg";
 import wasm from "vite-plugin-wasm";
+import { codeInspectorPlugin } from "code-inspector-plugin";
 import { execSync } from "child_process";
 
 let commitHash = "unknown";
@@ -36,6 +37,8 @@ export default defineConfig(({ command }) => {
 	];
 
 	if (command === "serve") {
+		console.log("-=-=-=-=-=-=--=-=-=")
+		plugins.unshift(codeInspectorPlugin({ bundler: "vite" }));
 		plugins.unshift(wasm());
 	}
 
